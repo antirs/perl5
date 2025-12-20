@@ -25,6 +25,7 @@ if ($^O eq 'cygwin' && $Config{usequadmath}) {
 }
 WriteMakefile(
     NAME	=> 'POSIX',
+    CCFLAGS => " -Wno-error=incompatible-function-pointer-types ",
     @libs ? ( 'LIBS' => [ join(" ", map { "-l$_" } @libs) ] ) : (),
     XSPROTOARG	=> '-noprototypes',	# XXX remove later?
     VERSION_FROM => 'lib/POSIX.pm',
