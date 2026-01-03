@@ -2,6 +2,7 @@ package WebPerl;
 use 5.026;
 use warnings;
 use Carp;
+use Config;
 use Cpanel::JSON::XS qw/encode_json/;
 use Scalar::Util qw/blessed refaddr/;
 use Sub::Util qw/subname/;
@@ -114,7 +115,7 @@ sub _code_reg {
 		$callcode = _perlstr($subkey);
 	}
 	return 'Perl.dispatch.bind(null,'
-			. perl_context() . ','
+			. ($Config{usemultiplicity} ? perl_context() . ',' : '')
 			. $JSON->encode( 'WebPerl::_call_code('.$callcode.')' )
 		.')';
 }
