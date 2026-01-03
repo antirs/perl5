@@ -905,7 +905,7 @@ symbol would not be defined on C<L</EBCDIC>> platforms.
 #define _(args) args
 #define I_LIMITS
 #define I_STDARG
-#define STANDARD_C
+#define STANDARD_C 1
 #endif
 
 /* Don't compile 'code' if PERL_MEM_LOG is defined.  This is used for
@@ -3442,7 +3442,7 @@ typedef struct padname PADNAME;
    and then they have the gall to warn that a value computed is not used. Hence
    cast to void.  */
 #    define PERL_FPU_INIT (void)fpsetmask(0)
-#  elif defined(SIGFPE) && defined(SIG_IGN)
+#  elif defined(SIGFPE) && defined(SIG_IGN) && !defined(PERL_MICRO)
 #    define PERL_FPU_INIT       PL_sigfpe_saved = (Sighandler_t) signal(SIGFPE, SIG_IGN)
 #    define PERL_FPU_PRE_EXEC   { Sigsave_t xfpe; rsignal_save(SIGFPE, PL_sigfpe_saved, &xfpe);
 #    define PERL_FPU_POST_EXEC    rsignal_restore(SIGFPE, &xfpe); }

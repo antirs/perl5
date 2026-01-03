@@ -3031,7 +3031,7 @@ sigpending(sigset)
 #ifdef __amigaos4__
 	RETVAL = not_here("sigpending");
 #else
-	RETVAL = ix ? sigsuspend(sigset) : sigpending(sigset);
+	RETVAL = not_here("sigpending");
 #endif
     OUTPUT:
 	RETVAL

@@ -84,6 +84,7 @@ sub process_file {
 	$err{$1} = 1
 	    if /$pat/;
     }
+    delete $err{EMSCRIPTEN} if $^O eq 'emscripten'; # not an error code
 
     close(FH);
 }
@@ -129,6 +130,10 @@ sub get_files {
         my $cp = `cp /usr/include/errno.h ./errno.h`;
         my $chtag = `chtag -t -cIBM-1047 ./errno.h`;
 	push(@file, './errno.h');
+    } elsif ($^O eq 'emscripten') {
+        my $f = "$ENV{EMSCRIPTEN}/system/lib/libc/musl/arch/emscripten/bits/errno.h";
+        die "didn't find $f" unless -f $f;
+        push(@file, $f);
     } elsif ($Config{archname} eq 'arm-riscos') {
 	# Watch out for cross compiling for RISC OS
 	my $dep = `echo "#include <errno.h>" | gcc -E -M -`;
